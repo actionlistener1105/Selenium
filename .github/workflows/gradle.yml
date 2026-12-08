@@ -7,11 +7,11 @@ jobs:
 
     runs-on: ubuntu-latest
 
-    # все run-шаги выполняются из папки с Gradle-проектом,
-    # а не из корня репозитория — поэтому gradlew будет найден
+    # все run-шаги выполняются из папки Gradle-проекта,
+    # а не из корня репозитория
     defaults:
       run:
-        working-directory: ./web/selenium
+        working-directory: ./selenium
 
     steps:
       - uses: actions/checkout@v2
@@ -26,8 +26,8 @@ jobs:
         run: chmod +x gradlew
 
       - name: Start SUT
-        # из-за working-directory путь к джарнику идёт вверх — в корень репозитория
-        run: java -jar ../../artifacts/app-order.jar &
+        # из ./selenium путь в artifacts на уровень выше — в корень репо
+        run: java -jar ../artifacts/app-order.jar &
 
       - name: Wait for SUT
         run: |
@@ -35,4 +35,3 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew test --info
-
